@@ -1,14 +1,13 @@
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
+using System.Text.Json.Serialization;
 
 public enum AccountType { User, Organization }
 
 public sealed class GitHubUser
 {
-    [JsonProperty("login")]
+    [JsonPropertyName("login")]
     public string Login { get; set; } = "";
 
-    [JsonProperty("type")]
-    [JsonConverter(typeof(StringEnumConverter))]
+    [JsonPropertyName("type")]
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public AccountType Type { get; set; }
 }
